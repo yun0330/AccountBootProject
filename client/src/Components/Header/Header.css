@@ -63,3 +63,10 @@ header {
     font-size: 13px;
 }
 
+.header_menu:hover {
+    color: #2613fa;
+}
+
+.gnb_menu:hover {
+    color: #2613fa;
+}

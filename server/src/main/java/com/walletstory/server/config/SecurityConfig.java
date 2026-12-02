@@ -38,7 +38,9 @@ public class SecurityConfig {
                                 "/member/createuser",
                                 "/member/checkid",
                                 "/member/login",
-                                "/member/refresh"
+                                "/member/refresh",
+                                "/member/findid",
+                                "/member/findpassword"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )

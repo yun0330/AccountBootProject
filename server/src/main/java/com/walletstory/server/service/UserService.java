@@ -12,6 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.security.SecureRandom;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -82,5 +84,62 @@ public class UserService {
                 .refreshToken(newRefreshToken)
                 .build();
     }
+    public UserEntity findByUserEmailAndUserPhone(String userEmail, String userPhone) {
+        UserEntity user = userRepository.findByUserEmailAndUserPhone(userEmail, userPhone);
 
+        if (user == null) {
+            throw new CustomException("아이디를 찾을 수 없습니다.", HttpStatus.NOT_FOUND);
+        }
+
+        return user;
+    }
+
+
+    private  static final SecureRandom RANDOM = new SecureRandom();
+
+    private static  final String PASSWORD_CHARACTERS =
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            + "abcdefghijklmnopqrstuvwxyz"
+            + "0123456789";
+
+    private static  final String SPECIAL = "!@.#$%^&*";
+
+    @Transactional
+    public String findByUserIdAndUserEmail(String userId, String userEmail) {
+        UserEntity user = userRepository.findByUserIdAndUserEmail(userId, userEmail);
+
+        if (user == null) {
+            throw new CustomException("회원정보를 찾을 수 없습니다.", HttpStatus.NOT_FOUND);
+        }
+
+        String temporaryPassword = createTemporaryPassword();
+
+        updatePassword(user, temporaryPassword);
+
+        return temporaryPassword;
+    }
+
+    private String createTemporaryPassword() {
+        int passwordLength = 10;
+        StringBuilder temporaryPassword = new StringBuilder(passwordLength);
+
+        for (int i = 0; i < passwordLength; i++) {
+            int index = RANDOM.nextInt(PASSWORD_CHARACTERS.length());
+
+            temporaryPassword.append(PASSWORD_CHARACTERS.charAt(index));
+        }
+        int specialPosition = RANDOM.nextInt(passwordLength);
+
+        int specialIndex = RANDOM.nextInt(SPECIAL.length());
+
+        temporaryPassword.setCharAt(specialPosition,SPECIAL.charAt(specialIndex));
+
+        return temporaryPassword.toString();
+    }
+
+    public void updatePassword(UserEntity user, String newPassword) {
+        user.setUserPw(passwordEncoder.encode(newPassword));
+
+        userRepository.save(user);
+    }
 }

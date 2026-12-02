@@ -1,0 +1,56 @@
+.findresult_logo img {
+    display: block;
+    width: 300px;
+    margin: auto;
+}
+
+.result_title {
+    text-align: center;
+    font-family: 'Aggravo',sans-serif;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+}
+
+.result_id {
+    text-align: center;
+    font-size: 20px;
+    font-family: 'Aggravo',sans-serif;
+    letter-spacing: 0.6px;
+    margin-top: 50px;
+}
+
+.result_id p {
+    font-weight: 300;
+}
+
+
+.result_id span {
+    color: red;
+    font-weight: 700;
+}
+
+.result_btn_area {
+    display: flex;
+    justify-content: space-evenly;
+    width: 700px;
+    margin: auto;
+    padding-left: 20px;
+    margin-top: 50px;
+}
+
+.result_btn {
+    border: none;
+    cursor: pointer;
+    width: 300px;
+    height: 60px;
+    border-radius: 8px;
+    background-color: #6155F5;
+    color: #fff;
+    font-size: 17px;
+    letter-spacing: 0.8px;
+}
+
+.result_btn:hover {
+    background-color: #2613fa;
+}

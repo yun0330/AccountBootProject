@@ -10,15 +10,15 @@ const Header = () => {
     <nav className="nav_bar">
     <div className="container">
     <ul className="gnb_wrap">
-    <li><a href="#">홈</a></li>
-    <li><a href="#feature">기능</a></li>
-    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#" className="gnb_menu">홈</a></li>
+    <li><a href="#feature" className="gnb_menu">기능</a></li>
+    <li><a href="#faq" className="gnb_menu">FAQ</a></li>
     </ul>
     </div>
     <div className="info_menu">
-    <Link><li>로그인</li></Link>
+    <Link to="/login"><li className="header_menu">로그인</li></Link>
     <div className="menu_line"><li>|</li></div>
-    <Link to="createuser"><li>회원가입</li></Link>
+    <Link to="/consent"><li className="header_menu">회원가입</li></Link>
     </div>
     </nav>
     </div>
