@@ -70,4 +70,28 @@ public class UserController {
         UserDTO responseUserDTO = userService.refreshToken(userDTO.getRefreshToken());
         return ResponseEntity.ok(responseUserDTO);
     }
+
+    @PostMapping("/findid")
+    public ResponseEntity<UserDTO> findId(@RequestBody UserDTO userDTO) {
+        UserEntity user = userService.findByUserEmailAndUserPhone(
+                userDTO.getUserEmail(),
+                userDTO.getUserPhone()
+        );
+
+        UserDTO responseDTO = UserDTO.builder()
+                .userId(user.getUserId())
+                .build();
+
+        return ResponseEntity.ok(responseDTO);
+    }
+
+    @PostMapping("/findpassword")
+    public ResponseEntity<String> findPassword(@RequestBody UserDTO userDTO) {
+        String temporaryPassword = userService.findByUserIdAndUserEmail(
+                userDTO.getUserId(),
+                userDTO.getUserEmail()
+        );
+
+        return ResponseEntity.ok(temporaryPassword);
+    }
 }

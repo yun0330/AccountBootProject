@@ -61,7 +61,7 @@ const Membership = () => {
             nickNameValid
         );
 }, [userId,userIdRequest,userIdError,
-userPw,userPwError,confirmPw,
+userPw,userPwError,confirmPw, confirmPwError,
 userName,userNameError,
 userEmail,userEmailError,
 userPhone,userPhoneError,
@@ -204,8 +204,8 @@ nickName, nickNameError]);
     }
 
     return(
-        <div>
-        <div className="Membership_box">
+        <div className="Membership">
+        <div className="membership_box">
         <div className="member_title">
             <h1>회원가입</h1>
         </div>

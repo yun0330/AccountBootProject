@@ -205,4 +205,104 @@ public class UserControllerTest {
                         .value("Refresh 토큰이 유효하지 않습니다."));
     }
 
+    @Test
+    @DisplayName("이메일과 전호번호가 일치하면 성공한다.")
+    void findIdSuccess() throws Exception {
+        UserEntity user = UserEntity.builder()
+                .userId("wind123")
+                .userEmail("wind123@naver.com")
+                .userPhone("01012345678")
+                .build();
+
+        when(userService.findByUserEmailAndUserPhone(
+                "wind123@naver.com",
+                "01012345678"
+        )).thenReturn(user);
+
+        mockMvc.perform(post("/member/findid")
+                .contentType("application/json")
+                .content("""
+                        {
+                        "userEmail": "wind123@naver.com",
+                        "userPhone": "01012345678"
+                        }
+                        """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.userId").value("wind123"));
+
+        verify(userService).findByUserEmailAndUserPhone(
+                "wind123@naver.com",
+                "01012345678"
+        );
+    }
+
+    @Test
+    @DisplayName("일치하는 사용자 정보가 없으면 예외를 반환한다.")
+    void findIdFailure() throws Exception{
+        when(userService.findByUserEmailAndUserPhone(
+                "wind1234@naver.com",
+                "01023456789"
+        )).thenThrow(new CustomException("아이디를 찾을 수 없습니다.",HttpStatus.NOT_FOUND));
+
+        mockMvc.perform(post("/member/findid")
+                        .contentType("application/json")
+                        .content("""
+                                 {
+                                "userEmail": "wind1234@naver.com",
+                                "userPhone": "01023456789"
+                                 }
+                        """))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error")
+                        .value("아이디를 찾을 수 없습니다."));
+        verify(userService).findByUserEmailAndUserPhone(
+                "wind1234@naver.com",
+                "01023456789"
+        );
+    }
+
+    @Test
+    @DisplayName("비밀번호 찾기에 성공하면 임시 비밀번호 반환에 성공한다.")
+    void findPasswordSuccess() throws Exception {
+        when(userService.findByUserIdAndUserEmail(
+                "wind123",
+                "wind123@naver.com"
+        )).thenReturn("aB1#xZ3pG6");
+
+        mockMvc.perform(post("/member/findpassword")
+                .contentType("application/json")
+                .content("""
+                                 {
+                                "userId": "wind123",
+                                "userEmail": "wind123@naver.com"
+                                 }
+                        """))
+                .andExpect(status().isOk())
+                .andExpect(content().string("aB1#xZ3pG6"));
+
+        verify(userService).findByUserIdAndUserEmail(
+                "wind123",
+                "wind123@naver.com"
+        );
+    }
+
+    @Test
+    @DisplayName("회원 정보가 없으면 예외를 반환한다.")
+    void findPasswordFail() throws Exception {
+        when(userService.findByUserIdAndUserEmail(
+                "wind123",
+                "wind123@naver.com"
+        )).thenThrow(new CustomException("회원정보를 찾을 수 없습니다.",HttpStatus.NOT_FOUND));
+
+        mockMvc.perform(post("/member/findpassword")
+                .contentType("application/json")
+                .content("""
+                                 {
+                                "userId": "wind123",
+                                "userEmail": "wind123@naver.com"
+                                 }
+                        """))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error").value("회원정보를 찾을 수 없습니다."));
+    }
 }

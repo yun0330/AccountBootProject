@@ -1,6 +1,6 @@
 import "./Login.css"
 import axios from "axios";
-import React, {useState,useEffect} from "react";
+import React, {useState} from "react";
 import { FaUser,FaLock } from "react-icons/fa";
 import { Link,useNavigate } from "react-router-dom"
 import { API_BASE_URL } from "../api_config";
@@ -67,11 +67,11 @@ const Login = () => {
     </div>
     </form>
     <div className="login_for">
-    <Link to="/" className="find_text"><p>아이디 찾기</p></Link>
+    <Link to="/findid" className="find_text"><p>아이디 찾기</p></Link>
     <p className="stick">|</p>
-    <Link to="/" className="find_text"><p>비밀번호 찾기</p></Link>
+    <Link to="/findpassword" className="find_text"><p>비밀번호 찾기</p></Link>
     <p className="stick">|</p>
-    <Link to="/" className="find_text"><p className="find_text_purple">회원가입</p></Link>
+    <Link to="/consent" className="find_text"><p className="find_text_purple">회원가입</p></Link>
     </div>
     </div>
     </div>
